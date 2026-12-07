@@ -9,3 +9,4 @@ htmldocs/
 # End of https://www.toptal.com/developers/gitignore/api/nim
 
 lualatex_benchmark
+documents/

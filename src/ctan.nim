@@ -10,17 +10,26 @@ iterator getPackages*(): string =
   for child in jsonNode:
     yield child["key"].getStr()
 
-proc getPackagePath(package: string): string = ctan(package)["ctan"]["path"].getStr()
+proc getPackagePath(package: string): string = ctan("pkg/"&package)["ctan"]["path"].getStr()
 
-proc downloadPackage(package: string, path: string) =
+proc rsync(url, path: string, excludes: openArray[string]): int =
   createDir(path)
-  let abs_path = path.absolutePath
-  let p = startProcess("rsync", args=[
-    "-av",
+
+  var args = @["-av"]
+  for exclude in excludes:
+    args.add("--exclude")
+    args.add(exclude)
+  args.add(url)
+  args.add(path)
+  let p = startProcess("rsync", args=args, options={poUsePath, poParentStreams})
+  defer: p.close()
+  return p.waitForExit
+
+proc downloadPackage*(package: string, path: string) =
+  let exit_code = rsync(
     "rsync://rsync.dante.ctan.org/CTAN/"&getPackagePath(package),
-    abs_path
-  ])
-  let exit_code = p.waitForExit
-  p.close()
+    path,
+    ["*.md", "README*", "*.dvi"]
+  )
   if exit_code != 0:
     raise newException(OSError, "failed to download "&package)
