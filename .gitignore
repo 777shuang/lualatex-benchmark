@@ -10,3 +10,4 @@ htmldocs/
 
 lualatex_benchmark
 documents/
+build/
