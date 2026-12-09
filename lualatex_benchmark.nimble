@@ -11,5 +11,5 @@ bin           = @["lualatex_benchmark"]
 # Dependencies
 
 requires "nim >= 2.4.3"
-requires "https://github.com/777shuang/benchmark.nim#head"
 requires "puppy"
+requires "malebolgia"

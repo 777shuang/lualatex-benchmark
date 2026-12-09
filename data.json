@@ -1,0 +1,638 @@
+{
+  "LuaLaTeX": {
+    "abspos": [
+      {
+        "elapsed": 1520895292,
+        "source_path": "documents/abspos/abspos/demo.tex",
+        "pdf_path": "documents/abspos/abspos/demo.pdf"
+      },
+      {
+        "elapsed": 2535669375,
+        "source_path": "documents/abspos/abspos/abspos.dtx",
+        "pdf_path": "documents/abspos/abspos/abspos.pdf"
+      }
+    ],
+    "acmart": [
+      {
+        "elapsed": 94240242333,
+        "source_path": "documents/acmart/acmart/acmart.dtx",
+        "pdf_path": "documents/acmart/acmart/acmart.pdf"
+      },
+      {
+        "elapsed": 10021987792,
+        "source_path": "documents/acmart/acmart/samples/acmengage.dtx",
+        "pdf_path": "documents/acmart/acmart/samples/acmengage.pdf"
+      },
+      {
+        "elapsed": 3387739750,
+        "source_path": "documents/acmart/acmart/samples/acmengage.tex",
+        "pdf_path": "documents/acmart/acmart/samples/acmengage.pdf"
+      }
+    ],
+    "active-conf": [
+      {
+        "elapsed": 2638226500,
+        "source_path": "documents/active-conf/active-conf/active-conf.dtx",
+        "pdf_path": "documents/active-conf/active-conf/active-conf.pdf"
+      }
+    ],
+    "abnt": [],
+    "accanthis": [
+      {
+        "elapsed": 1073679666,
+        "source_path": "documents/accanthis/accanthis/doc/accanthis-samples.tex",
+        "pdf_path": "documents/accanthis/accanthis/doc/accanthis-samples.pdf"
+      }
+    ],
+    "acrotex-web": [
+      {
+        "elapsed": 9723241709,
+        "source_path": "documents/acrotex-web/acrotex/eforms.dtx",
+        "pdf_path": "documents/acrotex-web/acrotex/eforms.pdf"
+      },
+      {
+        "elapsed": 1234777792,
+        "source_path": "documents/acrotex-web/acrotex/contsolns.dtx",
+        "pdf_path": "documents/acrotex-web/acrotex/contsolns.pdf"
+      },
+      {
+        "elapsed": 6256747708,
+        "source_path": "documents/acrotex-web/acrotex/insdljs.dtx",
+        "pdf_path": "documents/acrotex-web/acrotex/insdljs.pdf"
+      },
+      {
+        "elapsed": 3757910667,
+        "source_path": "documents/acrotex-web/acrotex/dljslib.dtx",
+        "pdf_path": "documents/acrotex-web/acrotex/dljslib.pdf"
+      },
+      {
+        "elapsed": 1255376041,
+        "source_path": "documents/acrotex-web/acrotex/taborder.dtx",
+        "pdf_path": "documents/acrotex-web/acrotex/taborder.pdf"
+      }
+    ],
+    "abntex2": [
+      {
+        "elapsed": 5386077167,
+        "source_path": "documents/abntex2/abntex2/doc/abntex2.tex",
+        "pdf_path": "documents/abntex2/abntex2/doc/abntex2.pdf"
+      },
+      {
+        "elapsed": 7928693333,
+        "source_path": "documents/abntex2/abntex2/doc/abntex2cite.tex",
+        "pdf_path": "documents/abntex2/abntex2/doc/abntex2cite.pdf"
+      },
+      {
+        "elapsed": 4631105542,
+        "source_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-relatorio-tecnico.tex",
+        "pdf_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-relatorio-tecnico.pdf"
+      },
+      {
+        "elapsed": 26281354334,
+        "source_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-livro.tex",
+        "pdf_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-livro.pdf"
+      },
+      {
+        "elapsed": 4877348583,
+        "source_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-trabalho-academico.tex",
+        "pdf_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-trabalho-academico.pdf"
+      },
+      {
+        "elapsed": 4933166542,
+        "source_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-glossarios.tex",
+        "pdf_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-glossarios.pdf"
+      },
+      {
+        "elapsed": 4279140667,
+        "source_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-projeto-pesquisa.tex",
+        "pdf_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-projeto-pesquisa.pdf"
+      },
+      {
+        "elapsed": 4370725000,
+        "source_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-slides.tex",
+        "pdf_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-slides.pdf"
+      },
+      {
+        "elapsed": 2782119708,
+        "source_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-artigo.tex",
+        "pdf_path": "documents/abntex2/abntex2/doc/examples/abntex2-modelo-artigo.pdf"
+      }
+    ],
+    "abstyles-orig": [
+      {
+        "elapsed": 1093367250,
+        "source_path": "documents/abstyles-orig/abstyles/abstdok.tex",
+        "pdf_path": "documents/abstyles-orig/abstyles/abstdok.pdf"
+      }
+    ],
+    "abntex2-ufv": [],
+    "achicago": [
+      {
+        "elapsed": 963507875,
+        "source_path": "documents/achicago/frankenstein/unsupported/includex-test.tex",
+        "pdf_path": "documents/achicago/frankenstein/unsupported/includex-test.pdf"
+      }
+    ],
+    "acroweb": [
+      {
+        "elapsed": 1236023250,
+        "source_path": "documents/acroweb/acroweb/acroweb/doc/manual.tex",
+        "pdf_path": "documents/acroweb/acroweb/acroweb/doc/manual.pdf"
+      }
+    ],
+    "a2ac": [],
+    "aastex": [
+      {
+        "elapsed": 1461080375,
+        "source_path": "documents/aastex/aastex/aastex701-sample.tex",
+        "pdf_path": "documents/aastex/aastex/aastex701-sample.pdf"
+      },
+      {
+        "elapsed": 5867591458,
+        "source_path": "documents/aastex/aastex/aastex701-sample.tex",
+        "pdf_path": "documents/aastex/aastex/aastex701-sample.pdf"
+      },
+      {
+        "elapsed": 1500879583,
+        "source_path": "documents/aastex/aastex/aastex701-sample.tex",
+        "pdf_path": "documents/aastex/aastex/aastex701-sample.pdf"
+      }
+    ],
+    "a2ping": [],
+    "a4": [
+      {
+        "elapsed": 486994625,
+        "source_path": "documents/a4/ntgclass/briefdoc.tex",
+        "pdf_path": "documents/a4/ntgclass/briefdoc.pdf"
+      },
+      {
+        "elapsed": 586417959,
+        "source_path": "documents/a4/ntgclass/rapdoc.tex",
+        "pdf_path": "documents/a4/ntgclass/rapdoc.pdf"
+      },
+      {
+        "elapsed": 1267435083,
+        "source_path": "documents/a4/ntgclass/brief.dtx",
+        "pdf_path": "documents/a4/ntgclass/brief.pdf"
+      },
+      {
+        "elapsed": 667231375,
+        "source_path": "documents/a4/ntgclass/artdoc.tex",
+        "pdf_path": "documents/a4/ntgclass/artdoc.pdf"
+      },
+      {
+        "elapsed": 1483576458,
+        "source_path": "documents/a4/ntgclass/a4.dtx",
+        "pdf_path": "documents/a4/ntgclass/a4.pdf"
+      },
+      {
+        "elapsed": 5435302958,
+        "source_path": "documents/a4/ntgclass/ntgclass.dtx",
+        "pdf_path": "documents/a4/ntgclass/ntgclass.pdf"
+      },
+      {
+        "elapsed": 361724875,
+        "source_path": "documents/a4/ntgclass/brief-sample.tex",
+        "pdf_path": "documents/a4/ntgclass/brief-sample.pdf"
+      },
+      {
+        "elapsed": 458493584,
+        "source_path": "documents/a4/ntgclass/classdoc.tex",
+        "pdf_path": "documents/a4/ntgclass/classdoc.pdf"
+      },
+      {
+        "elapsed": 924178917,
+        "source_path": "documents/a4/ntgclass/briefdoc.tex",
+        "pdf_path": "documents/a4/ntgclass/briefdoc.pdf"
+      },
+      {
+        "elapsed": 1651685709,
+        "source_path": "documents/a4/ntgclass/rapdoc.tex",
+        "pdf_path": "documents/a4/ntgclass/rapdoc.pdf"
+      },
+      {
+        "elapsed": 3373202083,
+        "source_path": "documents/a4/ntgclass/brief.dtx",
+        "pdf_path": "documents/a4/ntgclass/brief.pdf"
+      },
+      {
+        "elapsed": 1688884791,
+        "source_path": "documents/a4/ntgclass/artdoc.tex",
+        "pdf_path": "documents/a4/ntgclass/artdoc.pdf"
+      },
+      {
+        "elapsed": 1380641666,
+        "source_path": "documents/a4/ntgclass/a4.dtx",
+        "pdf_path": "documents/a4/ntgclass/a4.pdf"
+      },
+      {
+        "elapsed": 5183517792,
+        "source_path": "documents/a4/ntgclass/ntgclass.dtx",
+        "pdf_path": "documents/a4/ntgclass/ntgclass.pdf"
+      },
+      {
+        "elapsed": 723432833,
+        "source_path": "documents/a4/ntgclass/brief-sample.tex",
+        "pdf_path": "documents/a4/ntgclass/brief-sample.pdf"
+      },
+      {
+        "elapsed": 879894000,
+        "source_path": "documents/a4/ntgclass/classdoc.tex",
+        "pdf_path": "documents/a4/ntgclass/classdoc.pdf"
+      },
+      {
+        "elapsed": 485375667,
+        "source_path": "documents/a4/ntgclass/briefdoc.tex",
+        "pdf_path": "documents/a4/ntgclass/briefdoc.pdf"
+      },
+      {
+        "elapsed": 580841958,
+        "source_path": "documents/a4/ntgclass/rapdoc.tex",
+        "pdf_path": "documents/a4/ntgclass/rapdoc.pdf"
+      },
+      {
+        "elapsed": 1269454333,
+        "source_path": "documents/a4/ntgclass/brief.dtx",
+        "pdf_path": "documents/a4/ntgclass/brief.pdf"
+      },
+      {
+        "elapsed": 612752583,
+        "source_path": "documents/a4/ntgclass/artdoc.tex",
+        "pdf_path": "documents/a4/ntgclass/artdoc.pdf"
+      },
+      {
+        "elapsed": 1433086750,
+        "source_path": "documents/a4/ntgclass/a4.dtx",
+        "pdf_path": "documents/a4/ntgclass/a4.pdf"
+      },
+      {
+        "elapsed": 5329215250,
+        "source_path": "documents/a4/ntgclass/ntgclass.dtx",
+        "pdf_path": "documents/a4/ntgclass/ntgclass.pdf"
+      },
+      {
+        "elapsed": 377923625,
+        "source_path": "documents/a4/ntgclass/brief-sample.tex",
+        "pdf_path": "documents/a4/ntgclass/brief-sample.pdf"
+      },
+      {
+        "elapsed": 464467291,
+        "source_path": "documents/a4/ntgclass/classdoc.tex",
+        "pdf_path": "documents/a4/ntgclass/classdoc.pdf"
+      }
+    ],
+    "a4wide": [],
+    "abbrevs": [
+      {
+        "elapsed": 1050227084,
+        "source_path": "documents/abbrevs/frankenstein/unsupported/includex-test.tex",
+        "pdf_path": "documents/abbrevs/frankenstein/unsupported/includex-test.pdf"
+      }
+    ],
+    "abntexto-ufc": [],
+    "accessibility": [],
+    "accents-cs": [],
+    "acmconf": [
+      {
+        "elapsed": 2780356208,
+        "source_path": "documents/acmconf/acmconf/prepare.tex",
+        "pdf_path": "documents/acmconf/acmconf/prepare.pdf"
+      },
+      {
+        "elapsed": 2219837583,
+        "source_path": "documents/acmconf/acmconf/acmconf.dtx",
+        "pdf_path": "documents/acmconf/acmconf/acmconf.pdf"
+      },
+      {
+        "elapsed": 1282078292,
+        "source_path": "documents/acmconf/acmconf/publish.tex",
+        "pdf_path": "documents/acmconf/acmconf/publish.pdf"
+      },
+      {
+        "elapsed": 1315671292,
+        "source_path": "documents/acmconf/acmconf/accept.tex",
+        "pdf_path": "documents/acmconf/acmconf/accept.pdf"
+      },
+      {
+        "elapsed": 1261264500,
+        "source_path": "documents/acmconf/acmconf/print.tex",
+        "pdf_path": "documents/acmconf/acmconf/print.pdf"
+      },
+      {
+        "elapsed": 1250480500,
+        "source_path": "documents/acmconf/acmconf/submit.tex",
+        "pdf_path": "documents/acmconf/acmconf/submit.pdf"
+      }
+    ],
+    "accfonts": [],
+    "actuarialangle": [
+      {
+        "elapsed": 2101888084,
+        "source_path": "documents/actuarialangle/actuarialangle/actuarialangle.dtx",
+        "pdf_path": "documents/actuarialangle/actuarialangle/actuarialangle.pdf"
+      }
+    ],
+    "a5comb": [
+      {
+        "elapsed": 709010125,
+        "source_path": "documents/a5comb/a5comb/a5comb.tex",
+        "pdf_path": "documents/a5comb/a5comb/a5comb.pdf"
+      },
+      {
+        "elapsed": 1386118292,
+        "source_path": "documents/a5comb/a5comb/a5comb.tex",
+        "pdf_path": "documents/a5comb/a5comb/a5comb.pdf"
+      },
+      {
+        "elapsed": 705347167,
+        "source_path": "documents/a5comb/a5comb/a5comb.tex",
+        "pdf_path": "documents/a5comb/a5comb/a5comb.pdf"
+      }
+    ],
+    "acromake": [],
+    "abraces": [
+      {
+        "elapsed": 1910298792,
+        "source_path": "documents/abraces/abraces/abraces-doc.tex",
+        "pdf_path": "documents/abraces/abraces/abraces-doc.pdf"
+      }
+    ],
+    "academicons": [
+      {
+        "elapsed": 1715587666,
+        "source_path": "documents/academicons/academicons/doc/academicons.tex",
+        "pdf_path": "documents/academicons/academicons/doc/academicons.pdf"
+      }
+    ],
+    "acronym209": [],
+    "abstr-collect": [],
+    "acro": [
+      {
+        "elapsed": 880279250,
+        "source_path": "documents/acro/acro/examples/acro.example.texsx-505891.tex",
+        "pdf_path": "documents/acro/acro/examples/acro.example.texsx-505891.pdf"
+      },
+      {
+        "elapsed": 1449989375,
+        "source_path": "documents/acro/acro/examples/acro.example.texsx-542461.tex",
+        "pdf_path": "documents/acro/acro/examples/acro.example.texsx-542461.pdf"
+      },
+      {
+        "elapsed": 1365009583,
+        "source_path": "documents/acro/acro/examples/acro.example.issue-111.tex",
+        "pdf_path": "documents/acro/acro/examples/acro.example.issue-111.pdf"
+      },
+      {
+        "elapsed": 1939875042,
+        "source_path": "documents/acro/acro/examples/acro.example.basic.tex",
+        "pdf_path": "documents/acro/acro/examples/acro.example.basic.pdf"
+      },
+      {
+        "elapsed": 2475797292,
+        "source_path": "documents/acro/acro/examples/acro.example.texsx-515295.tex",
+        "pdf_path": "documents/acro/acro/examples/acro.example.texsx-515295.pdf"
+      },
+      {
+        "elapsed": 1552554542,
+        "source_path": "documents/acro/acro/examples/acro.example.texsx-507726.tex",
+        "pdf_path": "documents/acro/acro/examples/acro.example.texsx-507726.pdf"
+      },
+      {
+        "elapsed": 839499459,
+        "source_path": "documents/acro/acro/examples/acro.example.issue-119.tex",
+        "pdf_path": "documents/acro/acro/examples/acro.example.issue-119.pdf"
+      },
+      {
+        "elapsed": 1250484750,
+        "source_path": "documents/acro/acro/examples/acro.example.possessive.tex",
+        "pdf_path": "documents/acro/acro/examples/acro.example.possessive.pdf"
+      },
+      {
+        "elapsed": 1245799625,
+        "source_path": "documents/acro/acro/examples/acro.example.texsx-513623.tex",
+        "pdf_path": "documents/acro/acro/examples/acro.example.texsx-513623.pdf"
+      },
+      {
+        "elapsed": 3688678792,
+        "source_path": "documents/acro/acro/examples/acro.example.units.tex",
+        "pdf_path": "documents/acro/acro/examples/acro.example.units.pdf"
+      },
+      {
+        "elapsed": 1253630792,
+        "source_path": "documents/acro/acro/examples/acro.example.issue-154.tex",
+        "pdf_path": "documents/acro/acro/examples/acro.example.issue-154.pdf"
+      }
+    ],
+    "aaai-named": [],
+    "acroflex": [
+      {
+        "elapsed": 2495362834,
+        "source_path": "documents/acroflex/acroflex/acroflex.dtx",
+        "pdf_path": "documents/acroflex/acroflex/acroflex.pdf"
+      }
+    ],
+    "abstyles-babel": [],
+    "a0poster": [
+      {
+        "elapsed": 537029500,
+        "source_path": "documents/a0poster/a0poster/a0.tex",
+        "pdf_path": "documents/a0poster/a0poster/a0.pdf"
+      },
+      {
+        "elapsed": 456734125,
+        "source_path": "documents/a0poster/a0poster/a0_eng.tex",
+        "pdf_path": "documents/a0poster/a0poster/a0_eng.pdf"
+      },
+      {
+        "elapsed": 959235542,
+        "source_path": "documents/a0poster/a0poster/a0.tex",
+        "pdf_path": "documents/a0poster/a0poster/a0.pdf"
+      },
+      {
+        "elapsed": 892058458,
+        "source_path": "documents/a0poster/a0poster/a0_eng.tex",
+        "pdf_path": "documents/a0poster/a0poster/a0_eng.pdf"
+      },
+      {
+        "elapsed": 480162625,
+        "source_path": "documents/a0poster/a0poster/a0.tex",
+        "pdf_path": "documents/a0poster/a0poster/a0.pdf"
+      },
+      {
+        "elapsed": 462509750,
+        "source_path": "documents/a0poster/a0poster/a0_eng.tex",
+        "pdf_path": "documents/a0poster/a0poster/a0_eng.pdf"
+      }
+    ],
+    "abbr": [],
+    "acousticintervals": [
+      {
+        "elapsed": 1082809500,
+        "source_path": "documents/acousticintervals/acousticintervals/acousticintervals-doc.tex",
+        "pdf_path": "documents/acousticintervals/acousticintervals/acousticintervals-doc.pdf"
+      }
+    ],
+    "acm": [],
+    "acroterm": [
+      {
+        "elapsed": 1311247834,
+        "source_path": "documents/acroterm/acroterm/acroterm.dtx",
+        "pdf_path": "documents/acroterm/acroterm/acroterm.pdf"
+      }
+    ],
+    "abstract": [],
+    "aboensis": [],
+    "acs": [],
+    "accsupp": [
+      {
+        "elapsed": 4066698709,
+        "source_path": "documents/accsupp/accsupp/accsupp.dtx",
+        "pdf_path": "documents/accsupp/accsupp/accsupp.pdf"
+      }
+    ],
+    "acrosort": [],
+    "academic-paper-abnt": [],
+    "acmproc": [],
+    "accents": [
+      {
+        "elapsed": 1052611125,
+        "source_path": "documents/accents/accents/accents.tex",
+        "pdf_path": "documents/accents/accents/accents.pdf"
+      }
+    ],
+    "abntexto": [],
+    "accenti": [],
+    "acrotex": [
+      {
+        "elapsed": 9835766834,
+        "source_path": "documents/acrotex/acrotex/eforms.dtx",
+        "pdf_path": "documents/acrotex/acrotex/eforms.pdf"
+      },
+      {
+        "elapsed": 1215165625,
+        "source_path": "documents/acrotex/acrotex/contsolns.dtx",
+        "pdf_path": "documents/acrotex/acrotex/contsolns.pdf"
+      },
+      {
+        "elapsed": 6312610625,
+        "source_path": "documents/acrotex/acrotex/insdljs.dtx",
+        "pdf_path": "documents/acrotex/acrotex/insdljs.pdf"
+      },
+      {
+        "elapsed": 3593054125,
+        "source_path": "documents/acrotex/acrotex/dljslib.dtx",
+        "pdf_path": "documents/acrotex/acrotex/dljslib.pdf"
+      },
+      {
+        "elapsed": 1224984959,
+        "source_path": "documents/acrotex/acrotex/taborder.dtx",
+        "pdf_path": "documents/acrotex/acrotex/taborder.pdf"
+      }
+    ],
+    "achicago-bst": [
+      {
+        "elapsed": 965783125,
+        "source_path": "documents/achicago-bst/frankenstein/unsupported/includex-test.tex",
+        "pdf_path": "documents/achicago-bst/frankenstein/unsupported/includex-test.pdf"
+      }
+    ],
+    "acromemory": [
+      {
+        "elapsed": 2683682208,
+        "source_path": "documents/acromemory/acromemory/acromemory.dtx",
+        "pdf_path": "documents/acromemory/acromemory/acromemory.pdf"
+      },
+      {
+        "elapsed": 354263708,
+        "source_path": "documents/acromemory/acromemory/examples/dinos/myDinos_files.tex",
+        "pdf_path": "documents/acromemory/acromemory/examples/dinos/myDinos_files.pdf"
+      }
+    ],
+    "abc": [
+      {
+        "elapsed": 2538101166,
+        "source_path": "documents/abc/abc/abc.dtx",
+        "pdf_path": "documents/abc/abc/abc.pdf"
+      },
+      {
+        "elapsed": 804842000,
+        "source_path": "documents/abc/abc/example.tex",
+        "pdf_path": "documents/abc/abc/example.pdf"
+      },
+      {
+        "elapsed": 816993917,
+        "source_path": "documents/abc/abc/mupexa.tex",
+        "pdf_path": "documents/abc/abc/mupexa.pdf"
+      }
+    ],
+    "aaai": [
+      {
+        "elapsed": 396516875,
+        "source_path": "documents/aaai/aaai/aaai-doc.tex",
+        "pdf_path": "documents/aaai/aaai/aaai-doc.pdf"
+      },
+      {
+        "elapsed": 750666625,
+        "source_path": "documents/aaai/aaai/aaai-doc.tex",
+        "pdf_path": "documents/aaai/aaai/aaai-doc.pdf"
+      },
+      {
+        "elapsed": 380628209,
+        "source_path": "documents/aaai/aaai/aaai-doc.tex",
+        "pdf_path": "documents/aaai/aaai/aaai-doc.pdf"
+      }
+    ],
+    "abstbook": [],
+    "achemso": [
+      {
+        "elapsed": 3621639584,
+        "source_path": "documents/achemso/achemso/achemso.dtx",
+        "pdf_path": "documents/achemso/achemso/achemso.pdf"
+      },
+      {
+        "elapsed": 2279235250,
+        "source_path": "documents/achemso/achemso/achemso-demo.tex",
+        "pdf_path": "documents/achemso/achemso/achemso-demo.pdf"
+      }
+    ],
+    "acroreloadpdf": [],
+    "acronym": [
+      {
+        "elapsed": 1429990041,
+        "source_path": "documents/acronym/acronym/acrotest.tex",
+        "pdf_path": "documents/acronym/acronym/acrotest.pdf"
+      },
+      {
+        "elapsed": 1936728875,
+        "source_path": "documents/acronym/acronym/acronym.dtx",
+        "pdf_path": "documents/acronym/acronym/acronym.pdf"
+      }
+    ],
+    "abc2mtex": [],
+    "aalok": [],
+    "abntexto-uece": [
+      {
+        "elapsed": 3092143750,
+        "source_path": "documents/abntexto-uece/abntexto-uece/abntexto-uece-exemplo.tex",
+        "pdf_path": "documents/abntexto-uece/abntexto-uece/abntexto-uece-exemplo.pdf"
+      }
+    ],
+    "acrotex-js": [
+      {
+        "elapsed": 1954393666,
+        "source_path": "documents/acrotex-js/acrotex-js/acrotex-js.dtx",
+        "pdf_path": "documents/acrotex-js/acrotex-js/acrotex-js.pdf"
+      }
+    ],
+    "actuarialsymbol": [
+      {
+        "elapsed": 2974659833,
+        "source_path": "documents/actuarialsymbol/actuarialsymbol/actuarialsymbol.dtx",
+        "pdf_path": "documents/actuarialsymbol/actuarialsymbol/actuarialsymbol.pdf"
+      }
+    ],
+    "acmtrans": []
+  },
+  "Texres": {},
+  "Retex": {}
+}

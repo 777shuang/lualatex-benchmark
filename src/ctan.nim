@@ -29,7 +29,7 @@ proc downloadPackage*(package: string, path: string) =
   let exit_code = rsync(
     "rsync://rsync.dante.ctan.org/CTAN/"&getPackagePath(package),
     path,
-    ["*.md", "README*", "*.dvi"]
+    ["*.md", "README.*", "*.dvi"]
   )
   if exit_code != 0:
     raise newException(OSError, "failed to download "&package)

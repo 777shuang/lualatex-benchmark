@@ -5,33 +5,73 @@ import std/sugar
 import std/os
 import std/strutils
 import osproc
+import tables
+import std/monotimes
+import std/times
+import data
 
-#var compilable = newSeq[string]()
+proc concat[T](a, b: openArray[T]): seq[T] =
+  result = newSeqOfCap[T](a.len + b.len)
+  result.add(a)
+  result.add(b)
 
-proc lualatex(path: string): int =
-  let p = startProcess("latexmk", args =[
-    "-lualatex",
-    "-interaction=nonstopmode",
-    "-halt-on-error",
-    "-file-line-error",
-    path
-  ], options={poUsePath, poParentStreams})
+const latexmk_option = ["-lualatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error"]
+proc latexmk(args: openArray[string], workingDir: string = ""): int {.inline.} =
+  let p = startProcess("latexmk", args=args, workingDir=workingDir, options={poUsePath, poParentStreams})
   defer: p.close()
   return p.waitForExit
 
-for package in getPackages().toSeq[0..10]:
+for package in getPackages().toSeq[0..100]:
+  #[
+  処理の流れ
+  - パッケージをダウンロードする
+  - .insファイルを展開する
+  - .texか.dtxを探索しコンパイルする
+  ]#
+
   echo package
+
+  if data_table[LuaLaTeX].hasKey(package):
+    if data_table[LuaLaTeX][package].len == 0:
+      continue
+  else:
+    data_table[LuaLaTeX][package] = @[]
+
   let output_path = "documents/" & package
 
   if not output_path.dirExists:
     downloadPackage(package, output_path)
 
+  # .ins ファイルを展開する
+  for path in walkDirRec(output_path):
+    let (dir, name, ext) = path.splitFile
+    if ext == ".ins":
+      discard latexmk(concat(latexmk_option, [name&ext]), dir)
+      discard latexmk(["-c", name&ext], dir)
+
+  # 拡張子が`.tex`または`.dtx`であるパスの配列
   let latex_sources = collect:
     for path in walkDirRec(output_path):
       if path.endsWith(".tex") or path.endsWith(".dtx"):
         path
   if latex_sources.len == 0:
     removeDir(output_path)
+    continue
 
   for path in latex_sources:
-    discard lualatex(path)
+    let (dir, name, ext) = path.splitFile
+    let pdf_path = dir/name&".pdf"
+    removeFile(pdf_path)
+
+    let args = concat([name&ext], latexmk_option)
+    let start = getMonoTime()
+    let exit_code = latexmk(args, dir)
+    let elapsed = getMonoTime() - start
+    if exit_code == 0:
+      echo path, ": OK"
+
+      data_table[LuaLaTeX][package]
+      .add(CompileInfo(elapsed:elapsed.inNanoseconds, source_path:path, pdf_path:pdf_path))
+
+      # 途中で強制終了されてもいいように都度保存する
+      saveData(data_table)
