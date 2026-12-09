@@ -6,6 +6,7 @@ on:
     paths:
       - Dockerfile
       - .github/workflows/publish-image.yml
+      - src/**
 
   workflow_dispatch:
 

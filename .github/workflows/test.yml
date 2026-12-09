@@ -3,6 +3,9 @@ name: TeX Live Benchmark
 
 on:
   push:
+    paths:
+      - .github/workflows/test.yml
+      - src/**
   workflow_dispatch:
 
 permissions:

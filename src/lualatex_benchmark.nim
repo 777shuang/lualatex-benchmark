@@ -1,28 +1,12 @@
-#import benchmark
 import ctan
-import std/sequtils
-import std/sugar
-import std/os
-import std/strutils
-import osproc
+import std/[sequtils, sugar, os, strutils, monotimes, times]
 import tables
-import std/monotimes
-import std/times
 import data
 import malebolgia
-
-proc concat[T](a, b: openArray[T]): seq[T] =
-  result = newSeqOfCap[T](a.len + b.len)
-  result.add(a)
-  result.add(b)
-
-const latexmk_option = ["-lualatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error"]
-proc latexmk(args: openArray[string], workingDir: string = ""): int {.inline.} =
-  let p = startProcess("latexmk", args=args, workingDir=workingDir, options={poUsePath})
-  defer: p.close()
-  return p.waitForExit
+import utils
 
 let packages = getPackages().toSeq[0..100]
+const latexmk_option = ["-lualatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error"]
 
 proc collectCompilableSources(i: int, package: string): seq[CompileInfo] {.gcsafe.} =
   #[

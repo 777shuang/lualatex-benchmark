@@ -21,11 +21,13 @@ proc rsync(url, path: string, excludes: openArray[string]): int =
     args.add(exclude)
   args.add(url)
   args.add(path)
-  let p = startProcess("rsync", args=args, options={poUsePath, poParentStreams})
+  let p = startProcess("rsync", args=args, options={poUsePath})
   defer: p.close()
   return p.waitForExit
 
 proc downloadPackage*(package: string, path: string) =
+  echo package, ": download"
+
   let exit_code = rsync(
     "rsync://rsync.dante.ctan.org/CTAN/"&getPackagePath(package),
     path,
