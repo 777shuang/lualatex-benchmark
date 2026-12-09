@@ -19,22 +19,12 @@ proc initDataTable(): DataTable =
     result[engine] = initTable[string, seq[CompileInfo]]()
 
 # JSONに変換
-proc toJson(data: DataTable): JsonNode =
+proc `%`*(dt: DataTable): JsonNode =
   result = newJObject()
-
-  for engine in Engines:
-    var engineNode = newJObject()
-
-    if data.hasKey(engine):
-      for key, infos in data[engine]:
-        var infosNode = newJArray()
-
-        for info in infos:
-          infosNode.add(%info)
-
-        engineNode[key] = infosNode
-
-    result[$engine] = engineNode
+  for engine, innerTable in dt.pairs:
+    # 外側のキー (Engines) を $engine で文字列化し、
+    # 内側の Table[string, seq[CompileInfo]] は標準の % に任せる
+    result[$engine] = %innerTable
 
 
 # JSONから復元
@@ -59,7 +49,7 @@ proc fromJson(node: JsonNode): DataTable =
 
 # ファイルに保存
 proc saveData*(data: DataTable) =
-  writeFile(json_path, pretty(toJson(data)))
+  writeFile(json_path, pretty(%data))
 
 
 # ファイルから復元
