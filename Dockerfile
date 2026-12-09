@@ -9,7 +9,7 @@ COPY . .
 
 RUN nimble build
 
-FROM texlive/texlive as final
+FROM texlive/texlive AS final
 WORKDIR /app
 COPY --from=builder /app/lualatex_benchmark /app/lualatex_benchmark
 RUN apt update && \
