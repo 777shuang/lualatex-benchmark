@@ -1,5 +1,5 @@
 # ベースイメージの指定
-FROM nim as lualatex_benchmark
+FROM nim AS builder
 
 # コンテナ内の作業ディレクトリを指定（なければ自動作成される）
 WORKDIR /app
@@ -9,9 +9,9 @@ COPY . .
 
 RUN nimble build
 
-FROM texlive as final
+FROM texlive/texlive as final
 WORKDIR /app
-COPY --from=lualatex_benchmark /app/lualatex_benchmark /app/lualatex_benchmark
+COPY --from=builder /app/lualatex_benchmark /app/lualatex_benchmark
 RUN apt update && \
     apt install -y rsync && \
     apt-get clean \
