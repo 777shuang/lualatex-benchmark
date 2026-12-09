@@ -22,15 +22,8 @@ jobs:
           lualatex --version
           latexmk --version
 
-      - name: Setup Nim
-        uses: jiro4989/setup-nim-action@v2
-        with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Run benchmark
-        run: |
-          nimble build
-          ./benchmark
+        run: ./lualatex_benchmark
 
       - name: Commit and push
         run: |
