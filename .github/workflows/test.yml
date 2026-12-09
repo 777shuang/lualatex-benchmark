@@ -12,7 +12,7 @@ jobs:
   benchmark:
     runs-on: ubuntu-latest
     container:
-      image: texlive/texlive:latest
+      image: ghcr.io/OWNER/ci:latest
 
     steps:
       - uses: actions/checkout@v7
