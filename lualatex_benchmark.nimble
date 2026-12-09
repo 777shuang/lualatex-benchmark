@@ -13,3 +13,4 @@ bin           = @["lualatex_benchmark"]
 requires "nim >= 2.0.0"
 requires "puppy"
 requires "malebolgia"
+requires "chronicles"

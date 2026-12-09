@@ -4,6 +4,7 @@ import tables
 import data
 import malebolgia
 import utils
+import chronicles
 
 let packages = getPackages().toSeq[0..100]
 const latexmk_option = ["-lualatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error"]
@@ -15,13 +16,17 @@ proc collectCompilableSources(i: int, package: string): seq[CompileInfo] {.gcsaf
   - .insファイルを展開する
   - .texか.dtxを探索しコンパイルする
   ]#
-  var info: seq[CompileInfo] = @[]
-  echo package
+  logScope: # この関数内では`package`を常に見れるようにする
+    package
+
+  var cpinfo: seq[CompileInfo] = @[]
+  info "start"
 
   let output_path = "documents/" & package
 
   if not output_path.dirExists:
     downloadPackage(package, output_path)
+    info "download"
 
   # .ins ファイルを展開する
   for path in walkDirRec(output_path):
@@ -49,11 +54,11 @@ proc collectCompilableSources(i: int, package: string): seq[CompileInfo] {.gcsaf
     let exit_code = latexmk(args, dir)
     let elapsed = getMonoTime() - start
     if exit_code == 0:
-      echo path, ": OK"
+      info "compiled", path, took_inseconds = elapsed.inSeconds
 
-      info.add(CompileInfo(elapsed:elapsed.inNanoseconds, source_path:path, pdf_path:pdf_path))
+      cpinfo.add(CompileInfo(elapsed:elapsed.inNanoseconds, source_path:path, pdf_path:pdf_path))
 
-  return info
+  return cpinfo
 
 var m = createMaster()
 var tmp_data = newSeqWith(packages.len, newSeq[CompileInfo]())
@@ -63,6 +68,6 @@ m.awaitAll:
     m.spawn collectCompilableSources(i, packages[i]) -> tmp_data[i]
 
 
-for i, info in tmp_data:
-  data_table[LuaLaTeX][packages[i]] = info
+for i, cpinfo in tmp_data:
+  data_table[LuaLaTeX][packages[i]] = cpinfo
 saveData(data_table)

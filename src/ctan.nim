@@ -26,8 +26,6 @@ proc rsync(url, path: string, excludes: openArray[string]): int =
   return p.waitForExit
 
 proc downloadPackage*(package: string, path: string) =
-  echo package, ": download"
-
   let exit_code = rsync(
     "rsync://rsync.dante.ctan.org/CTAN/"&getPackagePath(package),
     path,
