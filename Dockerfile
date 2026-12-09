@@ -14,5 +14,6 @@ WORKDIR /app
 COPY --from=builder /app/lualatex_benchmark /app/lualatex_benchmark
 RUN apt update && \
     apt install -y rsync && \
-    apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/* && \
+    chmod +x lualatex_benchmark
