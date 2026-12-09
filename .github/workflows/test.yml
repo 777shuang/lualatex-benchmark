@@ -23,7 +23,7 @@ jobs:
           latexmk --version
 
       - name: Run benchmark
-        run: ./lualatex_benchmark
+        run: /app/lualatex_benchmark
 
       - name: Commit and push
         run: |
