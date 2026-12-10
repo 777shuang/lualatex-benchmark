@@ -1,5 +1,5 @@
 import ctan
-import std/[sequtils, sugar, os, strutils, monotimes, times]
+import std/[sequtils, sugar, os, strutils, monotimes, times, options]
 import tables
 import data
 import malebolgia
@@ -9,7 +9,7 @@ import chronicles
 let packages = getPackages().toSeq[0..100]
 const latexmk_option = ["-lualatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error"]
 
-proc collectCompilableSources(i: int, package: string): seq[CompileInfo] {.gcsafe.} =
+proc collectCompilableSources_raises(i: int, package: string): seq[CompileInfo] {.gcsafe.} =
   #[
   処理の流れ
   - パッケージをダウンロードする
@@ -60,8 +60,15 @@ proc collectCompilableSources(i: int, package: string): seq[CompileInfo] {.gcsaf
 
   return cpinfo
 
+proc collectCompilableSources(i: int, package: string): Option[seq[CompileInfo]] {.gcsafe.} =
+  try:
+    return some(collectCompilableSources_raises(i, package))
+  except:
+    error "failed", package
+    return none(seq[CompileInfo])
+
 var m = createMaster()
-var tmp_data = newSeqWith(packages.len, newSeq[CompileInfo]())
+var tmp_data = newSeqWith(packages.len, some(newSeq[CompileInfo]()))
 
 m.awaitAll:
   for i in 0..<packages.len:
@@ -69,5 +76,6 @@ m.awaitAll:
 
 
 for i, cpinfo in tmp_data:
-  data_table[LuaLaTeX][packages[i]] = cpinfo
+  if cpinfo.isSome:
+    data_table[LuaLaTeX][packages[i]] = cpinfo.get()
 saveData(data_table)
