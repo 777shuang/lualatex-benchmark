@@ -1,24 +1,70 @@
-
 name: TeX Live Benchmark
 
 on:
   push:
     paths:
       - .github/workflows/test.yml
-      - src/**
+
+  workflow_run:
+    workflows: ["Publish Docker Image"]
+    types: [completed]
+
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      run_benchmark: ${{ steps.decision.outputs.run_benchmark }}
+    steps:
+      - name: Checkout for changed-file detection
+        if: github.event_name == 'push'
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Decide whether to run benchmark
+        id: decision
+        shell: bash
+        run: |
+          should_run=true
+
+          if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then
+            before="${{ github.event.before }}"
+
+            if [[ "$before" == "0000000000000000000000000000000000000000" ]]; then
+              changed_files="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")"
+            else
+              changed_files="$(git diff --name-only "$before" "$GITHUB_SHA")"
+            fi
+
+            # If the image workflow will run for this push, let workflow_run
+            # start the benchmark after the image has been published.
+            if grep -Eq '^(Dockerfile|\.github/workflows/publish-image\.yml|src/)' <<< "$changed_files"; then
+              should_run=false
+            fi
+          elif [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
+            if [[ "${{ github.event.workflow_run.conclusion }}" != "success" ]]; then
+              should_run=false
+            fi
+          fi
+
+          echo "run_benchmark=$should_run" >> "$GITHUB_OUTPUT"
+
   benchmark:
+    needs: prepare
+    if: needs.prepare.outputs.run_benchmark == 'true'
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/${{ github.repository_owner }}/ci:latest
+      image: ghcr.io/${{ github.repository_owner }}/ci:${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || 'latest' }}
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
 
       - name: Check TeX Live
         run: |
@@ -39,4 +85,4 @@ jobs:
             exit 0
           fi
           git commit -m "chore: automated update"
-          git push
+          git push origin "HEAD:${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}"
