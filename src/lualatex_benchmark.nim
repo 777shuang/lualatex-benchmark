@@ -6,7 +6,7 @@ import malebolgia
 import utils
 import chronicles
 
-let packages = getPackages().toSeq[0..100]
+let packages = getPackages().toSeq
 const latexmk_option = ["-lualatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error"]
 
 proc collectCompilableSources_raises(i: int, package: string): Option[seq[CompileInfo]] {.gcsafe.} =
@@ -76,11 +76,13 @@ var m = createMaster()
 var tmp_data = newSeqWith(packages.len, some(newSeq[CompileInfo]()))
 
 m.awaitAll:
-  for i in 0..<packages.len:
-    m.spawn collectCompilableSources(i, packages[i]) -> tmp_data[i]
+  for i, package in packages:
+    if not data_table[LuaLaTeX].hasKey(package):
+      m.spawn collectCompilableSources(i, package) -> tmp_data[i]
 
 
 for i, cpinfo in tmp_data:
   if cpinfo.isSome:
     data_table[LuaLaTeX][packages[i]] = cpinfo.get()
+
 saveData(data_table)

@@ -60,5 +60,5 @@ proc loadData(path: string): DataTable =
     result = initDataTable()
     return result
 
-var data_table* = initDataTable()#loadData(json_path)
+var data_table* = loadData(json_path)
 saveData(data_table)
