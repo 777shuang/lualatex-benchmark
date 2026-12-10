@@ -19,8 +19,6 @@ proc collectCompilableSources_raises(i: int, package: string): Option[seq[Compil
   logScope: # この関数内では`package`を常に見れるようにする
     package
 
-  var cpinfo: seq[CompileInfo] = @[]
-
   let output_path = "documents/" & package
 
   if not output_path.dirExists:
@@ -40,11 +38,8 @@ proc collectCompilableSources_raises(i: int, package: string): Option[seq[Compil
     for path in walkDirRec(output_path):
       if path.endsWith(".tex") or path.endsWith(".dtx"):
         path
-  if latex_sources.len == 0:
-    removeDir(output_path)
-    info "removed"
-    return some(newSeq[CompileInfo]())
 
+  var cpinfo: Option[seq[CompileInfo]] = some(newSeq[CompileInfo]())
   for path in latex_sources:
     let (dir, name, ext) = path.splitFile
     let pdf_path = dir/name&".pdf"
@@ -57,13 +52,17 @@ proc collectCompilableSources_raises(i: int, package: string): Option[seq[Compil
     if exit_code == 0:
       info "compiled: success", path, took_inseconds = elapsed.inSeconds
 
-      cpinfo.add(CompileInfo(elapsed:elapsed.inNanoseconds, source_path:path, pdf_path:pdf_path))
+      cpinfo.get().add(CompileInfo(elapsed:elapsed.inNanoseconds, source_path:path, pdf_path:pdf_path))
     else:
       warn "compiled: falied", path, took_inseconds = elapsed.inSeconds
       if elapsed >= latexmk_timeout:
-        return none(seq[CompileInfo])
+        cpinfo = none(seq[CompileInfo])
+        break
 
-  return some(cpinfo)
+  removeDir(output_path)
+  info "removed"
+
+  return cpinfo
 
 proc collectCompilableSources(i: int, package: string): Option[seq[CompileInfo]] {.gcsafe.} =
   try:
