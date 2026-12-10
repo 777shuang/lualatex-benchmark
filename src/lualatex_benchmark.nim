@@ -54,9 +54,11 @@ proc collectCompilableSources_raises(i: int, package: string): seq[CompileInfo] 
     let exit_code = latexmk(args, dir)
     let elapsed = getMonoTime() - start
     if exit_code == 0:
-      info "compiled", path, took_inseconds = elapsed.inSeconds
+      info "compiled: success", path, took_inseconds = elapsed.inSeconds
 
       cpinfo.add(CompileInfo(elapsed:elapsed.inNanoseconds, source_path:path, pdf_path:pdf_path))
+    else:
+      warn "compiled: falied", path, took_inseconds = elapsed.inSeconds
 
   return cpinfo
 
