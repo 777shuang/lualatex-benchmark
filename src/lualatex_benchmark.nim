@@ -9,7 +9,7 @@ import chronicles
 let packages = getPackages().toSeq[0..100]
 const latexmk_option = ["-lualatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error"]
 
-proc collectCompilableSources_raises(i: int, package: string): seq[CompileInfo] {.gcsafe.} =
+proc collectCompilableSources_raises(i: int, package: string): Option[seq[CompileInfo]] {.gcsafe.} =
   #[
   処理の流れ
   - パッケージをダウンロードする
@@ -20,7 +20,6 @@ proc collectCompilableSources_raises(i: int, package: string): seq[CompileInfo] 
     package
 
   var cpinfo: seq[CompileInfo] = @[]
-  info "start"
 
   let output_path = "documents/" & package
 
@@ -33,7 +32,8 @@ proc collectCompilableSources_raises(i: int, package: string): seq[CompileInfo] 
     let (dir, name, ext) = path.splitFile
     if ext == ".ins":
       discard latexmk(concat(latexmk_option, [name&ext]), dir)
-      discard latexmk(["-c", name&ext], dir)
+      discard latexmk(concat(latexmk_option, ["-c", name&ext]), dir)
+      info "extracted", path
 
   # 拡張子が`.tex`または`.dtx`であるパスの配列
   let latex_sources = collect:
@@ -42,7 +42,8 @@ proc collectCompilableSources_raises(i: int, package: string): seq[CompileInfo] 
         path
   if latex_sources.len == 0:
     removeDir(output_path)
-    return @[]
+    info "removed"
+    return some(newSeq[CompileInfo]())
 
   for path in latex_sources:
     let (dir, name, ext) = path.splitFile
@@ -59,12 +60,14 @@ proc collectCompilableSources_raises(i: int, package: string): seq[CompileInfo] 
       cpinfo.add(CompileInfo(elapsed:elapsed.inNanoseconds, source_path:path, pdf_path:pdf_path))
     else:
       warn "compiled: falied", path, took_inseconds = elapsed.inSeconds
+      if elapsed >= latexmk_timeout:
+        return none(seq[CompileInfo])
 
-  return cpinfo
+  return some(cpinfo)
 
 proc collectCompilableSources(i: int, package: string): Option[seq[CompileInfo]] {.gcsafe.} =
   try:
-    return some(collectCompilableSources_raises(i, package))
+    return collectCompilableSources_raises(i, package)
   except:
     error "failed", package
     return none(seq[CompileInfo])

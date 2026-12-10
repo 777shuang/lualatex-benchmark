@@ -5,8 +5,8 @@ proc concat*[T](a, b: openArray[T]): seq[T] =
   result.add(a)
   result.add(b)
 
-const timeout = initDuration(minutes=10)
+const latexmk_timeout* = initDuration(minutes=1)
 proc latexmk*(args: openArray[string], workingDir: string = ""): int {.inline.} =
   let p = startProcess("latexmk", args=args, workingDir=workingDir, options={poUsePath})
   defer: p.close()
-  return p.waitForExit(timeout.inMilliseconds)
+  return p.waitForExit(latexmk_timeout.inMilliseconds)
